@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ApnaCity — Your city. Your shops. Delivered.",
+  title: "ApnaCee — Your city. Your shops. Delivered.",
   description:
     "Shop from real local stores in your city: compare prices across shops, order online, get local delivery.",
 };

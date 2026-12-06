@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ApnaCity Seller — अपनी दुकान, ऑनलाइन",
+  title: "ApnaCee Seller — अपनी दुकान, ऑनलाइन",
   description: "Manage your shop, products, orders and payments. अपनी दुकान ऑनलाइन चलाएँ।",
 };
 

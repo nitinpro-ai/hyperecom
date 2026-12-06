@@ -2,7 +2,7 @@
 
 ## 1. Positioning
 
-ApnaCity is a **hyperlocal multi-vendor e-commerce marketplace** — "Amazon, but
+ApnaCee is a **hyperlocal multi-vendor e-commerce marketplace** — "Amazon, but
 city-first and shop-first". The differentiator is not catalogue depth; it is that
 **every listing comes from a real shop you can walk into**, within your city, with
 price comparison across those shops and local delivery.
@@ -94,7 +94,7 @@ price comparison across those shops and local delivery.
 
 | Legacy question | Decision |
 |-----------------|----------|
-| Who handles delivery? | **Both** — ApnaCity riders + seller self-delivery; 3PL adapters later (D-005) |
+| Who handles delivery? | **Both** — ApnaCee riders + seller self-delivery; 3PL adapters later (D-005) |
 | Multi-shop checkout? | **Yes** — one cart/one payment → parent/child orders (D-004) |
 | Who can sell? | **Any local shopkeeper after KYC** (D-006); GST optional at onboarding, required for GST-category goods |
 | Product categories? | **All general retail initially**; regulated categories gated behind admin approval (D-007) |
@@ -142,4 +142,3 @@ fees, delivery, support, marketing and opex.
 5. KYC document set and verification SLA (manual in v1 → provider API later).
 6. DLT sender ID + template registration owner and timeline.
 7. Domain scheme confirmation (D-009).
-

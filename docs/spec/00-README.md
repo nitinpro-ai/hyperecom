@@ -1,4 +1,4 @@
-# ApnaCity — Specification Set
+# ApnaCee — Specification Set
 
 > **MASTER DOCUMENT:** `../COMPLETE-BUILD-GUIDE.md` — one self-contained,
 > module-by-module build specification (all M01–M32 with tables/SQL, APIs, rules,
@@ -60,7 +60,7 @@ Related: [`../adr/000-template.md`](../adr/000-template.md) — architecture dec
 | D-002 | Catalogue model | **LOCKED** | Master product + variants shared; per-shop seller listings |
 | D-003 | Order model | **LOCKED** | Parent order → seller child orders → items with price snapshot |
 | D-004 | Multi-shop cart | **LOCKED (assumed)** | Yes — one cart, one payment, split into child orders |
-| D-005 | Delivery ownership | **LOCKED (assumed)** | Both: ApnaCity riders *and* seller self-delivery (+ 3PL adapter later) |
+| D-005 | Delivery ownership | **LOCKED (assumed)** | Both: ApnaCee riders *and* seller self-delivery (+ 3PL adapter later) |
 | D-006 | Seller eligibility | **LOCKED (assumed)** | Any local shopkeeper after KYC verification |
 | D-007 | Pilot city / scope | **LOCKED (assumed)** | Bijnor, UP — all general retail categories |
 | D-008 | Legal entity | **LOCKED (assumed)** | India-based company operating in India |

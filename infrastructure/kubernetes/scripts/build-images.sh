@@ -1,10 +1,10 @@
 #!/bin/bash
 # Build & push ApnaCity images to the local microk8s registry (:32000).
-# Runs ON THE VM (192.168.2.224 — has docker + internet).
+# Runs ON THE VM (192.168.2.107 — has docker + internet).
 # Usage: bash build-images.sh [repo-dir-on-vm]   (default /tmp/hyperecom)
 set -euo pipefail
 
-REG="192.168.2.224:32000"
+REG="192.168.2.107:32000"
 DIR="${1:-/tmp/hyperecom}"
 
 if [ ! -f "$DIR/pnpm-workspace.yaml" ]; then
@@ -13,6 +13,13 @@ if [ ! -f "$DIR/pnpm-workspace.yaml" ]; then
 fi
 
 cd "$DIR"
+
+# Force legacy Docker v2 schema (not OCI) so microk8s registry:2 serves manifests
+# correctly to containerd. BuildKit produces OCI manifests by default; registry:2
+# serves them but containerd's image pull rejects them without explicit OCI accept
+# headers. Disabling BuildKit forces docker schema v2 which works universally.
+export DOCKER_BUILDKIT=0
+
 for APP in api web seller-portal admin-portal; do
   case "$APP" in
     api) IMAGE="hyperecom-api"; DOCKERFILE="apps/api/Dockerfile";;

@@ -1,9 +1,9 @@
-# ApnaCity Wireframes — all surfaces (text wireframes; implement per guide PART IV)
+# ApnaCee Wireframes — all surfaces (text wireframes; implement per guide PART IV)
 
 ## 1. Marketplace Home (apnacity.com, city selected)
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ 🛍 ApnaCity  [🔍 Search products, brands, shops…] EN|HI 👤 │
+│ 🛍 ApnaCee  [🔍 Search products, brands, shops…] EN|HI 👤 │
 │ Location: 📍 Bijnor, UP ▾                    Cart (3)     │
 ├──────────────────────────────────────────────────────────┤
 │ [All][Fashion][Electronics][Grocery][Mobiles][Home] →     │

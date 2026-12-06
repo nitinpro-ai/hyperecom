@@ -17,11 +17,11 @@ spec:
           image: localhost:32000/hyperecom-seller:latest
           ports: [{ containerPort: 3001 }]
           readinessProbe:
-            httpGet: { path: /, port: 3001 }
+            httpGet: { path: /seller, port: 3001 }
             initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
-            httpGet: { path: /, port: 3001 }
+            httpGet: { path: /seller, port: 3001 }
             initialDelaySeconds: 15
             periodSeconds: 20
           resources:
@@ -37,7 +37,7 @@ spec:
   selector: { app: seller-portal }
   ports: [{ port: 80, targetPort: 3001 }]
 ---
-# LAN access: http://192.168.2.224:30281
+# LAN access: http://192.168.2.107:30281
 apiVersion: v1
 kind: Service
 metadata:

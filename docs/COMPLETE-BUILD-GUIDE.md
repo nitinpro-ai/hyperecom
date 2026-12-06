@@ -1,4 +1,7 @@
 # APNACITY — COMPLETE BUILD GUIDE (MASTER DOCUMENT)
+
+> **Current reconciliation (2026-12-06):** read [HANDOFF](HANDOFF.md) and [LIVE-STATUS](LIVE-STATUS.md) first. Older status tables, test counts, optional-shop flows, domains and scaffold instructions below are historical/planned, not current deployment instructions.
+
 ### Hyperlocal Multi-Vendor E-Commerce Marketplace — Module-by-Module Build Specification
 
 > **One self-contained document.** Organized **per module (M01–M32)** — every module

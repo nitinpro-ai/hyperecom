@@ -1,6 +1,6 @@
 /**
  * LIVE verification of M26 (audit) + M27 (outbox) against the cluster database.
- * Usage: DATABASE_URL=postgresql://apnacity:apnacity@192.168.2.224:30432/apnacity \
+ * Usage: DATABASE_URL=postgresql://<user>:<password>@192.168.2.224:30432/apnacity \
  *        pnpm --filter @apnacity/api exec tsx ../../scripts/verify-m26-m27.ts
  */
 import { prisma } from "@apnacity/db";

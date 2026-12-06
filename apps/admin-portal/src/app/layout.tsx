@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ApnaCity Admin",
+  title: "ApnaCee Admin",
   description: "Platform administration console.",
 };
 

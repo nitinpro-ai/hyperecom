@@ -1,0 +1,56 @@
+schema: spec-driven
+
+# Project context — governs how seller-portal work is organized and where
+# the source of truth lives, so design/docs/code never scatter or drift.
+context: |
+  Seller-portal redesign: all design and implementation flows through OpenSpec,
+  inside this repo.
+
+  Source of truth for SELLER-PORTAL behavior:
+    1. openspec/specs/            (after archive) — authoritative behavior
+    2. openspec/changes/seller-*/ — in-flight design & spec deltas
+    docs/* only POINT to these; they must not re-specify seller behavior.
+    docs/COMPLETE-BUILD-GUIDE.md is historical background, superseded by
+    OpenSpec specs wherever they overlap on seller behavior.
+
+  Where seller things live (do not create new homes):
+    - Design & specs : openspec/ (changes/, specs/)
+    - Narrative docs  : docs/ and Mydocs/ (hub = docs/SELLER-REDESIGN.md)
+    - Frontend code   : apps/seller-portal/
+    - Backend code    : apps/api/src/{sellers,shops,catalog,listings,inventory}
+    - Deploy          : infrastructure/kubernetes/
+
+  Every implemented change MUST update the docs it affects (TRACKING.md,
+  AI_PROGRESS.md, START-HERE.md, README.md, docs/INDEX.md, docs/SELLER-REDESIGN.md)
+  so there is a single, consistent source of truth.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

@@ -7,6 +7,8 @@ COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.base.json ./
 COPY packages ./packages
 COPY apps/admin-portal ./apps/admin-portal
 RUN pnpm install --frozen-lockfile --filter @apnacity/admin-portal... --ignore-scripts
+# Cap Node heap to 1.5 GB so builds don't OOM on low-RAM homelab nodes.
+ENV NODE_OPTIONS="--max-old-space-size=1536"
 RUN pnpm --filter @apnacity/admin-portal build
 
 FROM node:22-alpine AS runner

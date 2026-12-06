@@ -143,7 +143,7 @@ WEB_BASE_URL=http://localhost:3000
 APP_DOMAIN=apnacity.com
 TENANT_RESOLVE_HMAC_SECRET=   # HMAC for x-tenant-proof
 # database
-DATABASE_URL=postgresql://apnacity:apnacity@localhost:5432/apnacity
+DATABASE_URL=postgresql://<user>:<password>@localhost:5432/apnacity
 DB_POOL_MAX=20
 # redis
 REDIS_URL=redis://localhost:6379
@@ -229,4 +229,3 @@ ground during shop onboarding) before trusting bulk datasets.
 ## 8. Module isolation & microservice extraction (summary)
 
 Full strategy in `02` §10; per-module extraction notes in `12-module-build-cards.md`.
-
