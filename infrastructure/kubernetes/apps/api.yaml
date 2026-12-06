@@ -40,7 +40,7 @@ spec:
   selector: { app: api }
   ports: [{ port: 80, targetPort: 4000 }]
 ---
-# LAN access: http://192.168.2.224:30400/v1/health
+# LAN access: http://192.168.2.107:30400/v1/health
 apiVersion: v1
 kind: Service
 metadata:
@@ -63,4 +63,3 @@ spec:
   metrics:
     - type: Resource
       resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
-

@@ -1,0 +1,70 @@
+# ApnaCity seller-portal — DEV OVERLAY (bind-mount + next dev). DEV CLUSTER ONLY.
+#
+# Watch-mode replacement for the baked standalone prod `deploy/seller-portal`.
+# Mounts the rsynced repo and runs `next dev` on :3001. Unlike the prod image,
+# `next dev` reads NEXT_PUBLIC_API_BASE_URL at RUNTIME, so changing the API URL
+# no longer needs a rebuild. Same `app: seller-portal` label → existing Services
+# (apps/seller-portal.yaml) keep :30281 working.
+#
+# Enter dev mode:  kubectl apply -f infrastructure/kubernetes/apps-dev/seller-portal.dev.yaml
+# Back to prod:    kubectl apply -f infrastructure/kubernetes/apps/seller-portal.yaml && \
+#                  kubectl -n apnacity rollout restart deploy/seller-portal
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: seller-portal
+  namespace: apnacity
+  labels: { app: seller-portal, app.kubernetes.io/part-of: apnacity, mode: dev }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: seller-portal } }
+  strategy: { type: Recreate }
+  template:
+    metadata:
+      labels: { app: seller-portal, mode: dev }
+    spec:
+      initContainers:
+        - name: deps
+          image: localhost:32000/hyperecom-dev:latest
+          workingDir: /app
+          command: ["sh", "-lc"]
+          # Full workspace install (no --filter / --ignore-scripts): a partial
+          # filtered install leaves sibling deps like @tailwindcss/node unlinked
+          # in the app's node_modules, which breaks `next dev` CSS compilation.
+          args:
+            - "corepack enable && pnpm install --frozen-lockfile"
+          volumeMounts:
+            - { name: src, mountPath: /app }
+      containers:
+        - name: seller-portal
+          image: localhost:32000/hyperecom-dev:latest
+          workingDir: /app
+          command: ["sh", "-lc"]
+          # The app's `dev` script already runs `next dev -p 3001`; next dev binds 0.0.0.0 by default.
+          args: ["corepack enable && pnpm --filter @apnacity/seller-portal dev"]
+          ports: [{ containerPort: 3001 }]
+          env:
+            # next dev reads this at runtime (no rebuild). Matches the prod image's build arg.
+            - { name: NEXT_PUBLIC_API_BASE_URL, value: "http://192.168.2.107:30400" }
+            - { name: NEXT_PUBLIC_WEB_BASE_URL, value: "http://192.168.2.107:30280" }
+            # inotify does not fire over the hostPath bind mount — poll for edits.
+            - { name: WATCHPACK_POLLING, value: "true" }
+            - { name: CHOKIDAR_USEPOLLING, value: "true" }
+          readinessProbe:
+            httpGet: { path: /, port: 3001 }
+            initialDelaySeconds: 25
+            periodSeconds: 10
+            failureThreshold: 30    # next dev compiles the first route on demand (can be slow)
+          # No livenessProbe: next dev compiles routes lazily; a liveness probe
+          # hitting "/" can kill the process mid-compile in a restart loop.
+          volumeMounts:
+            - { name: src, mountPath: /app }
+          resources:
+            # next dev (SWC/webpack compile) is memory-hungry — 1Gi OOMKills it.
+            requests: { cpu: 300m, memory: 768Mi }
+            limits: { cpu: "2", memory: 2Gi }
+      volumes:
+        - name: src
+          hostPath:
+            path: /tmp/hyperecom
+            type: Directory

@@ -5,6 +5,9 @@ gitrepo/
 !.env.example
 *.pem
 *.key
+hypercom-cred/
+**/kubeconfig/
+**/credentials.local*
 
 # ── Node / TypeScript ────────────────────────────────
 node_modules/
@@ -43,3 +46,7 @@ Thumbs.db
 .vscode/
 *.swp
 *.log
+
+# CI test reports
+apps/*/reports/
+reports/

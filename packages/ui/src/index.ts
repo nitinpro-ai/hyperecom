@@ -5,7 +5,7 @@
  */
 
 export const brand = {
-  name: "ApnaCity",
+  name: "ApnaCee",
   tagline: { EN: "Your city. Your shops. Delivered.", HI: "आपका शहर। आपकी दुकानें।" },
   colors: {
     primary: "#0F766E",

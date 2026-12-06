@@ -1,0 +1,49 @@
+# ApnaCity web (customer marketplace) — DEV OVERLAY. DEV CLUSTER ONLY.
+# Same pattern as seller-portal.dev.yaml. Enter/exit:
+#   kubectl apply -f infrastructure/kubernetes/apps-dev/web.dev.yaml
+#   kubectl apply -f infrastructure/kubernetes/apps/web.yaml && kubectl -n apnacity rollout restart deploy/web
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: apnacity
+  labels: { app: web, app.kubernetes.io/part-of: apnacity, mode: dev }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: web } }
+  strategy: { type: Recreate }
+  template:
+    metadata:
+      labels: { app: web, mode: dev }
+    spec:
+      initContainers:
+        - name: deps
+          image: localhost:32000/hyperecom-dev:latest
+          workingDir: /app
+          command: ["sh", "-lc"]
+          args: ["corepack enable && pnpm install --frozen-lockfile"]
+          volumeMounts: [{ name: src, mountPath: /app }]
+      containers:
+        - name: web
+          image: localhost:32000/hyperecom-dev:latest
+          workingDir: /app
+          command: ["sh", "-lc"]
+          args: ["corepack enable && pnpm --filter @apnacity/web dev"]
+          ports: [{ containerPort: 3000 }]
+          env:
+            - { name: NEXT_PUBLIC_API_BASE_URL, value: "http://192.168.2.107:30400" }
+            - { name: WATCHPACK_POLLING, value: "true" }       # inotify doesn't cross the bind mount
+            - { name: CHOKIDAR_USEPOLLING, value: "true" }
+          readinessProbe:
+            httpGet: { path: /, port: 3000 }
+            initialDelaySeconds: 25
+            periodSeconds: 10
+            failureThreshold: 30
+          # no livenessProbe: next dev compiles lazily; liveness would kill it mid-compile
+          volumeMounts: [{ name: src, mountPath: /app }]
+          resources:
+            requests: { cpu: 300m, memory: 768Mi }
+            limits: { cpu: "2", memory: 2Gi }               # next dev OOMs at 1Gi
+      volumes:
+        - name: src
+          hostPath: { path: /tmp/hyperecom, type: Directory }

@@ -1,6 +1,6 @@
 # Postgres 16 + PostGIS — ApnaCity dev database (in-cluster, single node).
 # PVC 20Gi on microk8s-hostpath. External access for local dev tools
-# (prisma migrate from the Mac): 192.168.2.224:30432
+# (prisma migrate from the Mac): 192.168.2.107:30432
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -21,7 +21,9 @@ spec:
           ports: [{ containerPort: 5432 }]
           env:
             - { name: POSTGRES_USER, value: apnacity }
-            - { name: POSTGRES_PASSWORD, value: apnacity } # DEV ONLY — rotate for anything beyond dev
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: apnacity-env, key: POSTGRES_PASSWORD }
             - { name: POSTGRES_DB, value: apnacity }
             - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }
           readinessProbe:

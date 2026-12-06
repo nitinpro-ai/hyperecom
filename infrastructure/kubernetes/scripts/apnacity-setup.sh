@@ -1,5 +1,5 @@
 #!/bin/bash
-# ApnaCity cluster setup — runs ON the VM (ubuntu@192.168.2.224).
+# ApnaCity cluster setup — runs ON the VM (ubuntu@192.168.2.107).
 # Usage: SUDO_PASS=<password> bash apnacity-setup.sh
 # Idempotent: safe to re-run. Enables microk8s addons required by ApnaCity dev.
 sudo_run() { printf '%s\n' "$SUDO_PASS" | sudo -S "$@"; }

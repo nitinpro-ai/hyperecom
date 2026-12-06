@@ -1,0 +1,52 @@
+# cloudflared connector for the dedicated ApnaCee tunnel.
+# Runs INSIDE the MicroK8s cluster (ns apnacity). Token comes from Secret
+# 'apnacee-tunnel-token', created by scripts/deploy-tunnel.sh from the token file
+# (/Users/D073341/work/cline/cloudflare/apnacee-tunnel-token).
+#
+# Cloudflare Zero Trust tunnel "apnacee" must map the public hostname:
+#   apnacee.rudicooli.com  ->  http://web.apnacity.svc.cluster.local:80  (customer web)
+# (Change the service to seller-portal.apnacity.svc.cluster.local:80 if you want the
+#  seller portal as the public face instead.)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apnacee-tunnel
+  namespace: apnacity
+  labels:
+    app: apnacee-tunnel
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apnacee-tunnel
+  template:
+    metadata:
+      labels:
+        app: apnacee-tunnel
+    spec:
+      containers:
+        - name: cloudflared
+          image: cloudflare/cloudflared:latest
+          args:
+            - tunnel
+            - --no-autoupdate
+            - run
+            - --token
+            - $(TUNNEL_TOKEN)
+          env:
+            - name: TUNNEL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: apnacee-tunnel-token
+                  key: token
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          livenessProbe:
+            exec:
+              command: ["cloudflared", "--version"]
+            initialDelaySeconds: 30
+            periodSeconds: 300

@@ -1,0 +1,72 @@
+# ApnaCity API — DEV OVERLAY (bind-mount + tsx watch). DEV CLUSTER ONLY.
+#
+# Replaces the baked prod `deploy/api` with a watch-mode pod that mounts the
+# rsynced repo (hostPath /tmp/hyperecom) and runs `tsx watch`. Code edits land in
+# seconds via dev-sync.sh — no image rebuild. Same `app: api` label + container
+# port 4000, so the existing `api` / `api-external` Services (in apps/api.yaml)
+# keep routing to it and :30400 is unchanged.
+#
+# Enter dev mode:   kubectl apply -f infrastructure/kubernetes/apps-dev/api.dev.yaml
+# Back to prod:     kubectl apply -f infrastructure/kubernetes/apps/api.yaml && \
+#                   kubectl -n apnacity rollout restart deploy/api
+# (Only one Deployment named `api` exists at a time — apply swaps the spec in place.)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: apnacity
+  labels: { app: api, app.kubernetes.io/part-of: apnacity, mode: dev }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: api } }
+  strategy: { type: Recreate }   # hostPath RWO-style source; avoid two writers
+  template:
+    metadata:
+      labels: { app: api, mode: dev }
+    spec:
+      initContainers:
+        # Full workspace install + prisma client, into the mounted tree. A plain
+        # (unfiltered) install matches `pnpm install` at the repo root so the pnpm
+        # symlink layout is complete. Fast no-op when node_modules already exists.
+        - name: deps
+          image: localhost:32000/hyperecom-dev:latest
+          workingDir: /app
+          command: ["sh", "-lc"]
+          args:
+            - "corepack enable && pnpm install --frozen-lockfile && pnpm --filter @apnacity/db generate"
+          volumeMounts:
+            - { name: src, mountPath: /app }
+      containers:
+        - name: api
+          image: localhost:32000/hyperecom-dev:latest
+          workingDir: /app
+          command: ["sh", "-lc"]
+          args: ["corepack enable && pnpm --filter @apnacity/api dev"]
+          ports: [{ containerPort: 4000 }]
+          env:
+            # inotify does NOT fire over the hostPath bind mount, so tsx/chokidar
+            # must poll to see rsync'd edits (otherwise the watch never reloads).
+            - { name: CHOKIDAR_USEPOLLING, value: "true" }
+            - { name: CHOKIDAR_INTERVAL, value: "400" }
+          envFrom:
+            - secretRef: { name: apnacity-env }
+          # Watch-mode boot (tsx) is a bit slower than a prebuilt dist — relax probes.
+          readinessProbe:
+            httpGet: { path: /v1/health, port: 4000 }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 12
+          livenessProbe:
+            httpGet: { path: /v1/health, port: 4000 }
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          volumeMounts:
+            - { name: src, mountPath: /app }
+          resources:
+            requests: { cpu: 200m, memory: 512Mi }
+            limits: { cpu: "1500m", memory: 1Gi }
+      volumes:
+        - name: src
+          hostPath:
+            path: /tmp/hyperecom
+            type: Directory

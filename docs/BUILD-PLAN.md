@@ -1,4 +1,6 @@
-# ApnaCity — Master Build Plan
+# ApnaCee — Master Build Plan
+
+> **Current reconciliation (2026-12-06):** read [HANDOFF](HANDOFF.md) and [LIVE-STATUS](LIVE-STATUS.md) first. Older status tables, test counts, optional-shop flows, domains and scaffold instructions below are historical/planned, not current deployment instructions.
 
 > **🚀 WHERE TO START:** [`START-HERE.md`](START-HERE.md) — current
 > project state + your exact next action. Development begins at
@@ -57,7 +59,7 @@ Six user experiences, one backend:
 | D-002 | Catalogue | Master `products` + `product_variants` shared; `seller_listings` carry price/MRP/SKU/tax/stock per shop |
 | D-003 | Orders | Parent `orders` → `seller_orders` → `order_items` (immutable price/tax/name snapshot) |
 | D-004 | Cart | One cart, one payment, split into per-shop child orders (assumed — confirm) |
-| D-005 | Delivery | ApnaCity riders **and** seller self-delivery; 3PL adapters (Shadowfax/Shiprocket) later (assumed — confirm) |
+| D-005 | Delivery | ApnaCee riders **and** seller self-delivery; 3PL adapters (Shadowfax/Shiprocket) later (assumed — confirm) |
 | D-006 | Sellers | Any local shopkeeper after KYC verification (assumed — confirm) |
 | D-007 | Pilot | Bijnor, Uttar Pradesh — general retail (assumed — confirm) |
 | D-008 | Entity | India company, India operations (assumed — confirm) |
@@ -268,5 +270,3 @@ Sprint-level breakdown → `spec/07`.
 3. Buy/verify DNS + decide TLS strategy (see `02` §3) before Phase 1 shop-domain work.
 4. Set up DLT sender ID + SMS template registration (lead time: days–weeks) — start now.
 5. Scaffold monorepo (P0) and merge the Phase 0 Definition of Done.
-
-

@@ -4,7 +4,7 @@
 set -e
 sudo_run() { printf '%s\n' "$SUDO_PASS" | sudo -S "$@"; }
 # Overwrite any previous (possibly corrupt) daemon.json with clean JSON:
-printf '%s\n' '{"insecure-registries":["192.168.2.224:32000"]}' > /tmp/daemon.json.new
+printf '%s\n' '{"insecure-registries":["192.168.2.107:32000"]}' > /tmp/daemon.json.new
 sudo_run cp /tmp/daemon.json.new /etc/docker/daemon.json
 echo "--- daemon.json content: ---"
 cat /etc/docker/daemon.json

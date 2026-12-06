@@ -1,0 +1,20 @@
+# ApnaCity DEV-ONLY minimal image — no app code baked in.
+#
+# This image contains ONLY Node + corepack (pnpm). The application source is
+# bind-mounted at runtime from a hostPath (the rsynced /tmp/hyperecom on the VM),
+# and the app runs in watch mode (tsx watch / next dev). A code edit + re-sync
+# reloads in-process in seconds — NO image rebuild, NO rollout.
+#
+# Build ONCE (context = repo root, though nothing is copied from it):
+#   docker build -f infrastructure/docker/Dockerfile.dev -t localhost:32000/hyperecom-dev:latest .
+#   (on the VM: docker build ... -t 192.168.2.107:32000/hyperecom-dev:latest . && docker push)
+#
+# NOT a production pattern — hostPath + watch mode are for the single-node homelab dev cluster only.
+FROM node:22-alpine
+RUN corepack enable
+# git is handy for some tooling; tini for clean signal handling of the watch process.
+RUN apk add --no-cache git tini
+WORKDIR /app
+ENTRYPOINT ["/sbin/tini", "--"]
+# The real command is supplied by each dev Deployment (pnpm --filter <app> dev).
+CMD ["node", "--version"]
