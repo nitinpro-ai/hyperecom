@@ -48,3 +48,30 @@ the local branch's 28 historical commits. Jenkins requires secret-text credentia
 `hyperecom-database-url`; deployment requires private `ENV_FILE`. PostgreSQL/MinIO
 manifests require `POSTGRES_PASSWORD` / `MINIO_ROOT_PASSWORD` in `apnacity-env`.
 These publication changes have not been applied to the running cluster.
+
+## Main branch and verification record (2026-12-06)
+
+GitHub `main` is the canonical code and documentation source after the approved
+release merge. Clone `https://github.com/nitinpro-ai/hyperecom.git` and work from
+main using review branches. The original working clone is
+`/Users/D073341/work/hyperecom`; release preparation used the isolated worktree
+`/tmp/hyperecom-publish-20261206`. The original dirty clone was not reset.
+
+Credential protection applied to the release snapshot:
+- Private files remain under `/Users/D073341/work/homelab/hypercom-cred`.
+- No token, `.env`, runtime `env.bootstrap`, kubeconfig or private key was uploaded.
+- Embedded operational passwords were removed; deployment/seeding require private inputs.
+- Known operational-secret/token pattern scan and staged whitespace checks passed.
+- Four application TypeScript checks passed; 18 focused regression tests passed.
+- This is not a claim that every historical commit or arbitrary secret format is
+  clean. Older public history was not rewritten; rotate previously exposed secrets.
+
+The private directory contains owner-local environment/access backups and
+credential-bearing template backups. Its contents are not a public deployment
+bundle; recover required values privately. Do not copy old credential-bearing
+backups into Git. No credentials are reproduced in this document.
+
+## Deployment from main
+
+A Git push/merge does not itself prove the cluster is running that commit. Follow
+[DEPLOYMENT-HANDOFF.md](DEPLOYMENT-HANDOFF.md) for safe deployment and verification.

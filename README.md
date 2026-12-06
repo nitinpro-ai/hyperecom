@@ -44,6 +44,13 @@ hyperecom/
 Next.js 15 · NestJS · PostgreSQL 16 + PostGIS · Prisma · Redis + BullMQ ·
 React Native + Expo · S3 + Cloudflare · Cashfree · Docker · GitHub Actions.
 
+## Canonical source and deployment
+
+GitHub `main` is the canonical code/documentation source following the approved
+release merge. Credentials stay outside Git. See
+[credential protection](docs/CONTRIBUTING-HANDOFF.md) and
+[deployment handoff](docs/DEPLOYMENT-HANDOFF.md). A merge is not an automatic deployment.
+
 ## How development proceeds
 
 1. Read [`docs/START-HERE.md`](docs/START-HERE.md) (5 min).

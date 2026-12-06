@@ -106,3 +106,8 @@ a proposal's desired guarantee is not evidence it is implemented.
 ## Developer onboarding and safe publication
 
 [CONTRIBUTING-HANDOFF.md](CONTRIBUTING-HANDOFF.md) describes setup, private credential storage, checks and publication requirements.
+
+## Release and deployment operations
+
+- [Credential protection and contributor setup](CONTRIBUTING-HANDOFF.md)
+- [Deployment from main, private inputs, checks and rollback](DEPLOYMENT-HANDOFF.md)
